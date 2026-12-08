@@ -1,0 +1,78 @@
+/* 站点视觉规范：无渐变、无色块、描边按钮、首页黑白灰 */
+
+:root {
+  /* 主题色替换为黑白灰 */
+  --rp-c-brand: #111111;
+  --rp-c-brand-light: #333333;
+  --rp-c-brand-lighter: #e8e8e8;
+  --rp-c-brand-dark: #000000;
+  --rp-c-brand-darker: #000000;
+  --rp-c-brand-tint: rgba(17, 17, 17, 0.1);
+
+  /* 首页配色 */
+  --rp-home-hero-secondary-color: #666666;
+  --rp-home-hero-title-color: #111111;
+  --rp-home-hero-title-bg: #111111;
+  --rp-home-background-bg: #ffffff;
+  --rp-home-feature-bg: #ffffff;
+}
+
+html.rp-dark {
+  --rp-c-brand: #f2f2f2;
+  --rp-c-brand-light: #d9d9d9;
+  --rp-c-brand-lighter: #2a2a2a;
+  --rp-c-brand-dark: #ffffff;
+  --rp-c-brand-darker: #ffffff;
+  --rp-c-brand-tint: rgba(255, 255, 255, 0.12);
+
+  --rp-home-hero-secondary-color: #a3a3a3;
+  --rp-home-hero-title-color: #f2f2f2;
+  --rp-home-hero-title-bg: #f2f2f2;
+  --rp-home-background-bg: #121212;
+  --rp-home-feature-bg: #121212;
+}
+
+/* 全局禁用渐变，任何背景色块都保持纯色或透明 */
+*,
+*::before,
+*::after {
+  background-image: none !important;
+}
+
+/* 首页大标题用纯色，不做渐变文字 */
+.rp-home-hero__title-brand {
+  background: none !important;
+  -webkit-text-fill-color: var(--rp-home-hero-title-color);
+  color: var(--rp-home-hero-title-color);
+  background-clip: border-box !important;
+}
+
+/* 按钮：描边风格，内部与外部同色 */
+.rp-button,
+.rp-button--brand,
+.rp-button--alt {
+  background-color: transparent !important;
+  color: var(--rp-c-text-0) !important;
+  border: 1px solid var(--rp-c-divider, #e2e2e2) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+/* 悬浮：主题色浅色阴影 */
+.rp-button:hover,
+.rp-button--brand:hover,
+.rp-button--alt:hover {
+  background-color: transparent !important;
+  color: var(--rp-c-text-0) !important;
+  border-color: var(--rp-c-brand) !important;
+  box-shadow: 0 8px 20px var(--rp-c-brand-tint) !important;
+  opacity: 1 !important;
+}
+
+/* 卡片悬浮同样用浅色阴影，不用色块填充 */
+.rp-home-feature__card:hover {
+  background: var(--rp-home-feature-bg) !important;
+  color: var(--rp-c-text-0) !important;
+  border-color: var(--rp-c-brand) !important;
+  box-shadow: 0 10px 24px var(--rp-c-brand-tint) !important;
+}
