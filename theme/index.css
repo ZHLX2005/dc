@@ -42,8 +42,8 @@ html.rp-dark {
 /* 首页大标题用纯色，不做渐变文字 */
 .rp-home-hero__title-brand {
   background: none !important;
-  -webkit-text-fill-color: var(--rp-home-hero-title-color);
-  color: var(--rp-home-hero-title-color);
+  -webkit-text-fill-color: var(--rp-home-hero-title-color) !important;
+  color: var(--rp-home-hero-title-color) !important;
   background-clip: border-box !important;
 }
 
