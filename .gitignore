@@ -1,0 +1,8 @@
+node_modules/
+doc_build/
+dist/
+.temp/
+.rspress/
+*.log
+.DS_Store
+Thumbs.db
