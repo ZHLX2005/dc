@@ -19,6 +19,6 @@ npm run build
 
 ## 新增文章
 
-在 `docs/blog/` 下新建 `.md` 文件，然后在 `rspress.config.ts` 的 `themeConfig.sidebar` 里加一条即可。
+在 `docs/blog/` 下新建 `.md` 文件即可，侧边栏会根据目录自动生成（文件头部的 `title` 就是侧边栏标题）。
 
-在线地址：https://ZHLX2005.github.io/dc/
+在线地址：https://zhlx2005.github.io/dc/
