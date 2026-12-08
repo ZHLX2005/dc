@@ -10,14 +10,6 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '技术博客', link: '/blog/auth-logic' },
     ],
-    sidebar: {
-      '/blog/': [
-        {
-          text: '技术博客',
-          items: [{ text: '鉴权逻辑的研发', link: '/blog/auth-logic' }],
-        },
-      ],
-    },
     socialLinks: [
       { icon: 'github', mode: 'link', content: 'https://github.com/ZHLX2005/dc' },
     ],
