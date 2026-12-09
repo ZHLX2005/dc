@@ -10,6 +10,9 @@ export default defineConfig({
       { text: '首页', link: '/' },
       { text: '技术博客', link: '/blog/auth-logic' },
     ],
+    editLink: {
+      docRepoBaseUrl: 'https://github.com/ZHLX2005/dc/edit/main/docs',
+    },
     socialLinks: [
       { icon: 'github', mode: 'link', content: 'https://github.com/ZHLX2005/dc' },
     ],
