@@ -7,3 +7,5 @@ dist/
 .DS_Store
 Thumbs.db
 .tmp-shots/
+# Obsidian 本地编辑器状态（docs 目录当 vault 用）
+docs/.obsidian/
