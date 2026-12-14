@@ -3,6 +3,7 @@ import path from 'node:path';
 import { defineConfig } from '@rspress/core';
 
 const BLOG_DIR = path.join(process.cwd(), 'docs', 'blog');
+const DOC_EXT = /\.mdx?$/;
 
 /** 取文章标题与排序权重：frontmatter 的 title / order 优先，其次正文第一个 H1，最后退回文件名 */
 function readBlogMeta(filePath: string) {
@@ -22,22 +23,63 @@ function readBlogMeta(filePath: string) {
 }
 
 /**
+ * 扫一篇文章的附件目录：与文章同名的子目录（如 gc和内存管理/）里的文档是这篇文章的子文档。
+ * 这沿用 Rspress 自己的目录约定——`foo.md` 与 `foo/` 同名时，`foo/` 下的页面挂在 `foo` 下面，
+ * 路由也天然低一层：/blog/foo/bar。附件不会出现在顶层文章列表里。
+ */
+function scanAttachments(dirPath: string, routeBase: string) {
+  if (!fs.existsSync(dirPath)) return [];
+  return fs
+    .readdirSync(dirPath, { withFileTypes: true })
+    .filter(
+      (entry) => entry.isFile() && DOC_EXT.test(entry.name) && !/^index\.mdx?$/.test(entry.name),
+    )
+    .map((entry) => {
+      const filePath = path.join(dirPath, entry.name);
+      const { title, order } = readBlogMeta(filePath);
+      return {
+        name: entry.name,
+        title,
+        order,
+        link: `${routeBase}/${entry.name.replace(DOC_EXT, '')}`,
+      };
+    })
+    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-Hans-CN'))
+    .map(({ title, link }) => ({ text: title, link }));
+}
+
+/**
  * 侧边栏必须显式配置：只要 themeConfig 里写了 nav 或 sidebar，Rspress 就不再自动扫描目录。
- * 这里直接扫描 docs/blog/*.md 生成侧边栏，新增文章不需要再改配置；
- * 想固定顺序就在文章 frontmatter 里写 `order`（小的排前面）。
+ * 这里直接扫描 docs/blog 下的顶层 .md 生成侧边栏，新增文章不需要再改配置；
+ * 与文章同名的子目录作为该文章的子文档（附件），折叠挂在文章条目下面。
+ * 想固定顺序就在 frontmatter 里写 `order`（小的排前面）。
  */
 function scanBlogSidebar() {
   if (!fs.existsSync(BLOG_DIR)) return [];
   return fs
-    .readdirSync(BLOG_DIR)
-    .filter((name) => name.endsWith('.md') && name !== 'index.md')
-    .map((name) => {
-      const filePath = path.join(BLOG_DIR, name);
+    .readdirSync(BLOG_DIR, { withFileTypes: true })
+    .filter(
+      (entry) => entry.isFile() && DOC_EXT.test(entry.name) && !/^index\.mdx?$/.test(entry.name),
+    )
+    .map((entry) => {
+      const filePath = path.join(BLOG_DIR, entry.name);
       const { title, order } = readBlogMeta(filePath);
-      return { name, title, order, link: `/blog/${name.replace(/\.md$/, '')}` };
+      const baseName = entry.name.replace(DOC_EXT, '');
+      const routeBase = `/blog/${baseName}`;
+      return {
+        name: entry.name,
+        title,
+        order,
+        routeBase,
+        items: scanAttachments(path.join(BLOG_DIR, baseName), routeBase),
+      };
     })
     .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, 'zh-Hans-CN'))
-    .map(({ title, link }) => ({ text: title, link }));
+    .map(({ title, routeBase, items }) =>
+      items.length > 0
+        ? { text: title, link: routeBase, collapsible: true, collapsed: false, items }
+        : { text: title, link: routeBase },
+    );
 }
 
 const blogSidebar = scanBlogSidebar();

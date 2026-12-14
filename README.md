@@ -19,7 +19,7 @@ npm run build
 
 ## 新增文章
 
-在 `docs/blog/` 下新建 `.md` 文件即可，侧边栏会自动收录——`rspress.config.ts` 会扫描 `docs/blog/*.md` 生成侧边栏，标题取 frontmatter 的 `title`（没有就取正文第一个 `#` 标题，再没有就用文件名）。
+在 `docs/blog/` 下新建 `.md` 文件即可，侧边栏会自动收录——`rspress.config.ts` 会扫描 `docs/blog/` 顶层的 `.md` 生成侧边栏，标题取 frontmatter 的 `title`（没有就取正文第一个 `#` 标题，再没有就用文件名）。
 
 Rspress 本身不会自动生成侧边栏：只要 `themeConfig` 里配置了 `nav` 或 `sidebar`，它就不再扫描目录。所以本站用配置里的 `scanBlogSidebar()` 显式扫描，替代自动生成。
 
@@ -34,6 +34,22 @@ order: 2
 ```
 
 图片放在 `docs/blog/assets/` 下，用相对路径引用：`![](./assets/xxx.png)`；站点级静态文件（favicon、LOGO）放 `docs/public/`。
+
+## 附件 / 子文档
+
+Rspress 没有专门的「附件」语法——附件就是层级更低的独立页面。本站沿用 Rspress 的同名目录约定：
+
+```
+docs/blog/
+├── gc和内存管理.md          → /blog/gc和内存管理
+└── gc和内存管理/
+    └── attch-md1.md         → /blog/gc和内存管理/attch-md1
+```
+
+- 与文章同名的目录里的 `.md` 是这篇文章的**子文档（附件）**，不会进顶层文章列表，而是折叠挂在文章条目下面（由 `scanBlogSidebar()` 扫描）。
+- 正文里用普通相对链接引用：`[attch-md1](./gc和内存管理/attch-md1.md)`。Rspress 会把 `.md` 相对链接解析成路由，并在构建时做死链检查。
+- 子文档顶部可以放 `:::info` 容器写一句回链，说明它只是参考附件。
+- Obsidian 的 `[[...]]` / `![[...]]` 语法 Rspress 不认，会按纯文本渲染；站内链接和图片请用标准 Markdown 写法。
 
 ## 站点图标
 
