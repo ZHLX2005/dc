@@ -6,7 +6,9 @@ description: 《GC 和内存管理》的参考附件，按源码 → SIL → LLV
 :::info 附件
 本文是《[GC 和内存管理](../gc和内存管理.md)》的参考附件，配合正文阅读，不单独作为文章发布。
 :::
-![[assets/Pasted image 20261214235225.png]]
+
+![](assets/Pasted%20image%2020261214235443.png)
+
 ## 先纠正一个前提
 
 **Swift 没有字节码。**​ 它不像 Java 有 `.class`、Python 有 `.pyc`、.NET 有 IL——App 包里不存在任何"可被虚拟机解释执行的中间文件"，Swift 是 AOT 直接编译成机器码的。
