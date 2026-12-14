@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from '@rspress/core';
+import { remarkHeadingNumbering, rehypeHeadingNumbering } from './plugins/heading-numbering.mjs';
 
 const BLOG_DIR = path.join(process.cwd(), 'docs', 'blog');
 const DOC_EXT = /\.mdx?$/;
@@ -84,6 +85,18 @@ function scanBlogSidebar() {
 
 const blogSidebar = scanBlogSidebar();
 
+/**
+ * 标题自动编号（默认开启）。
+ * 打开后：一级标题加「一、」，二级标题加「（一）」，目录同步带编号。
+ * 单篇文章可用 frontmatter 的 `headingNumber: true / false` 覆盖。
+ * 锚点 id 保持原样，旧链接不会失效。
+ */
+const HEADING_NUMBERING = {
+  enabled: true,
+  levels: [1, 2],
+  skipNumbered: true,
+};
+
 export default defineConfig({
   root: 'docs',
   base: '/dc/',
@@ -92,6 +105,10 @@ export default defineConfig({
   icon: '/favicon.ico',
   logo: '/logo-rounded.svg',
   logoText: 'DC 技术文档',
+  markdown: {
+    remarkPlugins: [[remarkHeadingNumbering, HEADING_NUMBERING]],
+    rehypePlugins: [[rehypeHeadingNumbering, HEADING_NUMBERING]],
+  },
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },

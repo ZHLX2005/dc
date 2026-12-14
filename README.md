@@ -51,6 +51,30 @@ docs/blog/
 - 子文档顶部可以放 `:::info` 容器写一句回链，说明它只是参考附件。
 - Obsidian 的 `[[...]]` / `![[...]]` 语法 Rspress 不认，会按纯文本渲染；站内链接和图片请用标准 Markdown 写法。
 
+## 标题自动编号
+
+`plugins/heading-numbering.mjs` 给标题自动加「一、」「（一）」这类前缀，正文标题与右侧目录同步。开关在 `rspress.config.ts` 的 `HEADING_NUMBERING`（当前默认**开启**）：
+
+```ts
+const HEADING_NUMBERING = {
+  enabled: true,    // 全站开关
+  levels: [1, 2],   // 参与编号的标题层级
+  skipNumbered: true, // 文档里已手写编号（如「一、源码」）就整页跳过，避免两种编号混排
+};
+```
+
+规则：
+
+- 一级标题「一、」，二级标题「（一）」；二级编号在每个一级标题下重新从「（一）」开始。
+- 文档标题（与页面 `title` 相同的那条首个 H1）不编号，编号从正文第一节开始。
+- 空标题不编号、也不占号。
+- 锚点 id 保持不变——编号是在 Rspress 生成锚点之后才插进标题的，旧链接不会失效。
+- 单篇文章可用 frontmatter 覆盖全局开关：`headingNumber: true` / `headingNumber: false`。
+
+实现上拆成两个插件：`remarkHeadingNumbering` 负责改目录数据（TOC 来自 remark 阶段的 `pageMeta.toc`），`rehypeHeadingNumbering` 负责改正文标题（必须在 rehype 阶段、Rspress 生成锚点之后），两者共用同一份编号计划，所以目录和正文不会对不上。
+
+单测：`npm test`（`node --test`，覆盖中文数字互转、编号分配、手写编号跳过、TOC/正文一致性）。
+
 ## 站点图标
 
 `docs/public/` 下有 LOGO 全套（`logo.svg` / `logo-rounded.svg` / `logo.png` / `favicon*.png` / `favicon.ico`），由 nx-ft 的 `logo gen dc --scheme klein` 生成，配色为克莱因蓝底 `#002EA6` + 亮黄字 `#FFE76F`。换色重新生成即可：
