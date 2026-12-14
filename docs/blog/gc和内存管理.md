@@ -48,3 +48,21 @@ Java 的 `LongAdder` 是这个思路的教科书实现：
 1. 代价:
 ![Pasted image 20261214200516.png](<./assets/Pasted image 20261214200516.png>)
 2. [attch-md1：Swift ARC 的编译产物逐行解读](./gc和内存管理/SIL.md)
+
+
+# 读写屏障
+
+# 回收优化的逃逸分析
+# 跨代
+![[assets/Pasted image 20261214235039.png]]
+##  跨代引用的Remenvered Set和card table
+
+# 带有region相关概念的GC
+# CMS回收器
+
+
+# ZGC
+
+
+# Go的Runtime
+
