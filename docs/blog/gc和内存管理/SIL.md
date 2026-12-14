@@ -7,7 +7,7 @@ description: 《GC 和内存管理》的参考附件，按源码 → SIL → LLV
 本文是《[GC 和内存管理](../gc和内存管理.md)》的参考附件，配合正文阅读，不单独作为文章发布。
 :::
 
-![](assets/Pasted%20image%2020261214235443.png)
+![Pasted image 20261214235443.png](<./assets/Pasted image 20261214235443.png>)
 
 ## 先纠正一个前提
 

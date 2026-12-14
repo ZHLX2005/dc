@@ -5,7 +5,7 @@
 
 # 实现方式
 ## 
-![](assets/Pasted%20image%2020261214235857.png)
+![Pasted image 20261214235857.png](<./assets/Pasted image 20261214235857.png>)
 
 
 ## @xxxx的首行语法

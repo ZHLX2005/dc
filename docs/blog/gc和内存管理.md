@@ -55,7 +55,7 @@ Java 的 `LongAdder` 是这个思路的教科书实现：
 
 # 回收优化的逃逸分析
 # 跨代
-![[assets/Pasted image 20261214235039.png]]
+![Pasted image 20261214235039.png](<./assets/Pasted image 20261214235039.png>)
 ##  跨代引用的Remenvered Set和card table
 
 # 带有region相关概念的GC
