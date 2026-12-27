@@ -8,7 +8,7 @@ order: 1
 ## jwt的密码学原理
 
 1. 基于数字签名,目标: 完整性和来源认证
-
+[[jwt的原理]]
 ![JWT 由 Header、Payload、Signature 三段 Base64URL 组成](./assets/jwt-structure.png)
 
 ### jwt可采用的加密算法

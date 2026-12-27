@@ -9,3 +9,7 @@ Thumbs.db
 .tmp-shots/
 # Obsidian 本地编辑器状态（docs 目录当 vault 用）
 docs/.obsidian/
+.obsidian/
+# nx-kn 本地索引/快照产物
+docs/.zvec-grep/
+docs/nxkn-snapshot.json
